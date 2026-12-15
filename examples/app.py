@@ -115,7 +115,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.eval:
-        asyncio.run(run_evals(Path("eval_cases.json"), dry_run=args.dry_run))
+        asyncio.run(run_evals(Path(__file__).parent / "eval_cases.json", dry_run=args.dry_run))
     elif args.prompt:
         asyncio.run(run_single(args.prompt))
     else:
